@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff375f'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%99%AB%3C/text%3E%3C/svg%3E">
   <title>清音 CMP · Compose Multiplatform 跨平台音乐播放器</title>
   <style>
     html, body, #ComposeTarget {
@@ -11,6 +12,8 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
       background-color: #000000;
       color: #f5f5f7;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
