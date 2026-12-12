@@ -17,8 +17,8 @@
       <a class="wordmark" href="./" aria-label="xiaolong 首页">xiaolong</a>
       <nav class="site-nav" aria-label="主导航">
         <a href="#works">作品</a>
-        <a href="./qinmusic/">清音 Web</a>
-        <a href="#archive">更多仓库</a>
+        <a href="./qingyin-cmp/">清音 CMP</a>
+        <a href="./qinmusic/">Web 存档</a>
         <a href="#about">关于</a>
         <a href="https://github.com/2631140624" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
@@ -41,7 +41,7 @@
         <h1 class="hero-title">把移动端的声音与影像，搬进打开就能用的网页</h1>
         <p class="hero-subtitle">聚焦 Android 客户端、音频体验与计算机视觉工具，顺手把满意的作品做成免安装的 Web 体验版。</p>
         <div class="hero-action">
-          <a class="btn-primary" href="./qinmusic/">打开清音 Web 播放器</a>
+          <a class="btn-primary" href="./qingyin-cmp/">打开清音 CMP 跨平台 Web 版</a>
         </div>
 
         <div class="hero-stage" aria-label="清音交互预览舞台">
@@ -69,7 +69,7 @@
                 </svg>
                 <span id="heroPlayText">点击试听</span>
               </button>
-              <a class="stage-enter-link" href="./qinmusic/">进入完整播放器 →</a>
+              <a class="stage-enter-link" href="./qingyin-cmp/">进入清音 CMP 版 →</a>
             </div>
           </div>
         </div>
@@ -85,14 +85,18 @@
 
         <article class="feature-row">
           <div class="feature-copy">
-            <h3>清音：多音源极简音乐播放器</h3>
-            <p class="meta-line">Kotlin · Jetpack Compose · Web Audio 复刻版 · 更新于 2026</p>
-            <p>遵循 Apple Music 极简美学的本地与离线音乐播放器。Android 原生端支持本地多格式音频导入、Audius、Internet Archive、Radio Browser 与 Navidrome 多源切换，以及一键离线缓存与后台播放。</p>
-            <p>现在你无需安装安装包，可以直接在浏览器中打开清音完整 Web 版：内置资料库、自建歌单、喜爱与最近播放、12 种开源与自建音源（含 Audius、Archive、Radio Browser、华语精选、反代节点与 Navidrome）、IndexedDB 离线缓存仪表板、LRCLIB 双语滚动歌词、5 段硬件同款均衡器、拖拽队列与睡眠定时。</p>
+            <h3>清音 CMP：一套代码覆盖全端的跨平台音乐播放器</h3>
+            <p class="meta-line">Compose Multiplatform · Kotlin Multiplatform · Ktor Server · Android / Desktop / Web / iOS</p>
+            <p>基于 Compose Multiplatform 与 Kotlin Ktor 后端重构的新一代清音，使用同一套共享 UI 与核心状态同时编译输出 Android APK、Desktop 桌面端、Web（Skiko Canvas）与 iOS Framework，内置 12 种开源/自建音源、双语滚动歌词、5 段均衡器、离线缓存管理与睡眠定时。</p>
+            <p>配套的纯 Kotlin Ktor 后端提供免 CORS 华语代理聚合、Range (206) 音频流中继与双语歌词接口；同时完整保留了早期纯 HTML/JS Web 版与 Android 原生版作为历史存档。</p>
             <div class="feature-actions">
-              <a class="btn-primary" href="./qinmusic/">立即在线听歌</a>
+              <a class="btn-primary" href="./qingyin-cmp/">打开清音 CMP Web 版</a>
             </div>
-            <p class="inline-source"><a href="https://github.com/2631140624/qinmusic" target="_blank" rel="noopener noreferrer">在 GitHub 查看 qinmusic 原生仓库 ↗</a></p>
+            <p class="inline-source">
+              <a href="https://github.com/2631140624/qingyin-kmp" target="_blank" rel="noopener noreferrer">qingyin-kmp 跨平台仓库 ↗</a> ·
+              <a href="./qinmusic/">纯 Web 存档版</a> ·
+              <a href="https://github.com/2631140624/qinmusic" target="_blank" rel="noopener noreferrer">Android 原版存档 ↗</a>
+            </p>
           </div>
           <div class="feature-art feature-art-music" aria-hidden="true">
             <div class="mini-player-mock">
@@ -154,10 +158,19 @@
 
         <ul class="repo-list">
           <li class="repo-item">
+            <a class="repo-link" href="https://github.com/2631140624/qingyin-kmp" target="_blank" rel="noopener noreferrer">
+              <div class="repo-main">
+                <span class="repo-name">qingyin-kmp</span>
+                <span class="repo-summary">清音 Compose Multiplatform 全平台版（Android / Desktop / Web / iOS + Kotlin Ktor 后端）。</span>
+              </div>
+              <span class="repo-meta">Kotlin Multiplatform · 2026</span>
+            </a>
+          </li>
+          <li class="repo-item">
             <a class="repo-link" href="https://github.com/2631140624/qinmusic" target="_blank" rel="noopener noreferrer">
               <div class="repo-main">
-                <span class="repo-name">qinmusic</span>
-                <span class="repo-summary">清音极简多音源音乐播放器，Android 原生实现与离线体验。</span>
+                <span class="repo-name">qinmusic（Android 原版存档）</span>
+                <span class="repo-summary">清音早期 Android 原生实现与离线体验历史存档仓库。</span>
               </div>
               <span class="repo-meta">Kotlin · 2026</span>
             </a>
@@ -212,7 +225,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>xiaolong · 部署于 GitHub Pages</p>
-      <p><a href="./qinmusic/">清音 Web 播放器</a> · <a href="#top">回到顶部</a></p>
+      <p><a href="./qingyin-cmp/">清音 CMP</a> · <a href="./qinmusic/">纯 Web 存档</a> · <a href="#top">回到顶部</a></p>
     </div>
   </footer>
 

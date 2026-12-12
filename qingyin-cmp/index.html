@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>清音 CMP · Compose Multiplatform 跨平台音乐播放器</title>
+  <style>
+    html, body, #ComposeTarget {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #000000;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    .boot-splash {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 0;
+      text-align: center;
+      gap: 10px;
+    }
+    #ComposeTarget {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+  <script src="skiko.js"></script>
+</head>
+<body>
+  <div class="boot-splash">
+    <div>
+      <div style="font-size: 22px; font-weight: 800; color: #ff375f;">清音 CMP</div>
+      <div style="font-size: 13px; color: #98989d; margin-top: 6px;">正在初始化 Compose Multiplatform (Skiko) 运行时…</div>
+    </div>
+  </div>
+  <div id="ComposeTarget"></div>
+  <script src="qingyinApp.js"></script>
+</body>
+</html>

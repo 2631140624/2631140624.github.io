@@ -4,8 +4,9 @@ xiaolong 的个人主页与项目展示站点，部署于 GitHub Pages。
 
 ## 站点内容
 
-- `/`：个人作品集主站，展示 `qinmusic`、`my-lens` 等原创项目，附带 Web Audio 实时声波试听。
-- `/qinmusic/`：**清音 Web 完整版**，按 1:1 功能对齐 [qinmusic](https://github.com/2631140624/qinmusic) Android 原生端实现：
+- `/`：个人作品集主站，展示 `qingyin-kmp`、`my-lens` 等原创项目，附带 Web Audio 实时声波试听。
+- `/qingyin-cmp/`：**清音 CMP 跨平台 Web 版**（由 [qingyin-kmp](https://github.com/2631140624/qingyin-kmp) Compose Multiplatform 编译生成，同套代码支持 Android / Desktop / Web / iOS + Kotlin Ktor 后端）。
+- `/qinmusic/`：**清音纯 Web 归档版**（原纯 HTML/JS + IndexedDB 版本完整存档保留）：
   - **资料库与本地曲库**：IndexedDB 持久化存储，支持本地音频文件与文件夹递归导入（ID3v2 标签与嵌入式封面解析 + 同名 `.lrc` 自动配对）、自建歌单（支持封面编辑）、喜爱歌曲、最近播放（60 条）与内置双语演示无损音轨
   - **12 种多音源发现与聚合搜索**：支持 Audius、Internet Archive、民乐档案、Radio Browser 全球与华语电台、Apple iTunes 华语精选、网易云/QQ/酷我/咪咕/酷狗开源代理协议及 Navidrome / OpenSubsonic 自建服务器，启动自动健康检查并按延迟择优排序
   - **IndexedDB 离线缓存管理**：实时下载进度、按音源/格式空间分布条、未关联碎片清理、按大小/时间排序、批量清理与清空全部
