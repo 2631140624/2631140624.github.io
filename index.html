@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>xiaolong · 个人作品与清音 Web</title>
+  <meta name="description" content="xiaolong 的个人主页与开源项目陈列，包含清音 Web 版极简音乐播放器与移动端工程实践。">
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="./" aria-label="xiaolong 首页">xiaolong</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#works">作品</a>
+        <a href="./qinmusic/">清音 Web</a>
+        <a href="#archive">更多仓库</a>
+        <a href="#about">关于</a>
+        <a href="https://github.com/2631140624" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="header-controls">
+        <label class="theme-switch" aria-label="切换深浅色外观">
+          <input type="checkbox" id="themeToggle">
+          <span class="theme-switch-track">
+            <span class="theme-switch-thumb"></span>
+          </span>
+          <span class="theme-switch-text" id="themeLabel">深色</span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <h1 class="hero-title">把移动端的声音与影像，搬进打开就能用的网页</h1>
+        <p class="hero-subtitle">聚焦 Android 客户端、音频体验与计算机视觉工具，顺手把满意的作品做成免安装的 Web 体验版。</p>
+        <div class="hero-action">
+          <a class="btn-primary" href="./qinmusic/">打开清音 Web 播放器</a>
+        </div>
+
+        <div class="hero-stage" aria-label="清音交互预览舞台">
+          <div class="stage-visual">
+            <div class="disc-wrap" id="heroDiscWrap">
+              <div class="vinyl-disc" aria-hidden="true">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-core">
+                  <span class="vinyl-center-dot"></span>
+                </div>
+              </div>
+            </div>
+            <div class="stage-meta">
+              <p class="stage-title">清音 · 雨后松烟（Web Audio 实时合成试听）</p>
+              <p class="stage-desc">支持本地音频导入、全球公开电台、5 段均衡器与大字滚动歌词。</p>
+              <canvas id="heroWave" class="hero-wave" width="520" height="56" aria-hidden="true"></canvas>
+            </div>
+            <div class="stage-controls">
+              <button type="button" class="stage-play-btn" id="heroPlayBtn" aria-label="试听清音旋律">
+                <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.14v14l11-7-11-7z"/>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+                </svg>
+                <span id="heroPlayText">点击试听</span>
+              </button>
+              <a class="stage-enter-link" href="./qinmusic/">进入完整播放器 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="container">
+        <div class="section-head">
+          <h2>核心原创项目</h2>
+          <p class="section-intro">从日常听歌的极简播放器到 OpenCV 文档扫描组件，每个项目都来自真实使用需求。</p>
+        </div>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <h3>清音：多音源极简音乐播放器</h3>
+            <p class="meta-line">Kotlin · Jetpack Compose · Web Audio 复刻版 · 更新于 2026</p>
+            <p>遵循 Apple Music 极简美学的本地与离线音乐播放器。Android 原生端支持本地多格式音频导入、Audius、Internet Archive、Radio Browser 与 Navidrome 多源切换，以及一键离线缓存与后台播放。</p>
+            <p>现在你无需安装安装包，可以直接在浏览器中打开清音 Web 版，拖入本地歌单、连接公开电台、调节 5 段硬件同款均衡器，并体验大字同步滚动歌词与睡眠定时。</p>
+            <div class="feature-actions">
+              <a class="btn-primary" href="./qinmusic/">立即在线听歌</a>
+            </div>
+            <p class="inline-source"><a href="https://github.com/2631140624/qinmusic" target="_blank" rel="noopener noreferrer">在 GitHub 查看 qinmusic 原生仓库 ↗</a></p>
+          </div>
+          <div class="feature-art feature-art-music" aria-hidden="true">
+            <div class="mini-player-mock">
+              <div class="mock-cover">
+                <div class="mock-cover-glow"></div>
+                <div class="mock-cover-ring"></div>
+              </div>
+              <div class="mock-lyrics">
+                <p class="mock-lyric-dim">晚风拂过窗沿的雨声</p>
+                <p class="mock-lyric-active">把旋律留在干净的屏幕里</p>
+                <p class="mock-lyric-dim">五段均衡器随指尖缓缓展开</p>
+              </div>
+              <div class="mock-eq">
+                <span style="--h: 58%"></span>
+                <span style="--h: 82%"></span>
+                <span style="--h: 66%"></span>
+                <span style="--h: 46%"></span>
+                <span style="--h: 72%"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <h3>My Lens：移动端文档扫描与透视矫正 SDK</h3>
+            <p class="meta-line">C++ · OpenCV 4.9 · Kotlin · Jetpack Compose · Hilt MVVM</p>
+            <p>面向 Android 物品与文档管理场景封装的扫描组件。将核心图像识别与功能模块拆分为独立 SDK，支持通过 Maven 依赖快速接入，并提供测试宿主工程便于独立调试与发版。</p>
+            <p>架构上采用 Compose 配合 Hilt 依赖注入与 MVVM 分层，将页面导航统一收拢，既能作为独立应用演示扫描与 PDF 导出，也能按需剥离演示登录页后直接嵌入业务宿主。</p>
+            <div class="feature-actions">
+              <a class="btn-primary" href="https://github.com/2631140624/my-lens" target="_blank" rel="noopener noreferrer">查看 my-lens 源码与接入文档</a>
+            </div>
+          </div>
+          <div class="feature-art feature-art-lens" aria-hidden="true">
+            <svg class="lens-svg" viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="380" height="260" rx="18" class="lens-frame"/>
+              <path d="M96 68 L302 52 L334 232 L78 246 Z" class="lens-quad"/>
+              <line x1="112" y1="114" x2="274" y2="104" class="lens-line"/>
+              <line x1="108" y1="148" x2="290" y2="138" class="lens-line"/>
+              <line x1="104" y1="182" x2="256" y2="174" class="lens-line"/>
+              <line x1="98" y1="214" x2="210" y2="208" class="lens-line"/>
+              <circle cx="96" cy="68" r="8" class="lens-handle"/>
+              <circle cx="302" cy="52" r="8" class="lens-handle"/>
+              <circle cx="334" cy="232" r="8" class="lens-handle"/>
+              <circle cx="78" cy="246" r="8" class="lens-handle"/>
+              <line x1="40" y1="150" x2="380" y2="150" class="lens-scan-beam"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="archive">
+      <div class="container">
+        <div class="section-head">
+          <h2>更多公开仓库与技术归档</h2>
+          <p class="section-intro">记录从校园课程作业到日常工程积累的公开代码仓库。</p>
+        </div>
+
+        <ul class="repo-list">
+          <li class="repo-item">
+            <a class="repo-link" href="https://github.com/2631140624/qinmusic" target="_blank" rel="noopener noreferrer">
+              <div class="repo-main">
+                <span class="repo-name">qinmusic</span>
+                <span class="repo-summary">清音极简多音源音乐播放器，Android 原生实现与离线体验。</span>
+              </div>
+              <span class="repo-meta">Kotlin · 2026</span>
+            </a>
+          </li>
+          <li class="repo-item">
+            <a class="repo-link" href="https://github.com/2631140624/my-lens" target="_blank" rel="noopener noreferrer">
+              <div class="repo-main">
+                <span class="repo-name">my-lens</span>
+                <span class="repo-summary">基于 OpenCV 与 Jetpack Compose 的文档扫描 SDK 毕业设计。</span>
+              </div>
+              <span class="repo-meta">C++ / Kotlin · 2025</span>
+            </a>
+          </li>
+          <li class="repo-item">
+            <a class="repo-link" href="https://github.com/2631140624/szAndroid-" target="_blank" rel="noopener noreferrer">
+              <div class="repo-main">
+                <span class="repo-name">szAndroid-</span>
+                <span class="repo-summary">Android 研发阶段的学习周记、架构草图与技术资料整理。</span>
+              </div>
+              <span class="repo-meta">周记归档 · 2024</span>
+            </a>
+          </li>
+          <li class="repo-item">
+            <a class="repo-link" href="https://github.com/2631140624/gdut_android_test" target="_blank" rel="noopener noreferrer">
+              <div class="repo-main">
+                <span class="repo-name">gdut_android_test</span>
+                <span class="repo-summary">GDUT 阶段 Android 客户端开发练习与课程实践工程。</span>
+              </div>
+              <span class="repo-meta">Java · 2023</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div>
+          <h2>关于 xiaolong</h2>
+        </div>
+        <div class="about-body">
+          <p>移动端与客户端开发者，长期写 Kotlin、Java 与 C++，关注流畅的音频播放链路、简洁的交互排版以及贴近系统质感的界面细节。</p>
+          <p>这个站点托管在 GitHub Pages，用来集中安放个人折腾出的有意思的小项目。后续如果有新的灵感或把 OpenCV 工具也搬到浏览器端，会继续直接更新在这里。</p>
+          <p class="about-links">
+            <a href="https://github.com/2631140624" target="_blank" rel="noopener noreferrer">访问 GitHub 主页 (@2631140624) ↗</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>xiaolong · 部署于 GitHub Pages</p>
+      <p><a href="./qinmusic/">清音 Web 播放器</a> · <a href="#top">回到顶部</a></p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

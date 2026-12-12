@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>清音 Web · 极简多音源音乐播放器</title>
+  <meta name="description" content="清音（qinmusic）Web 体验版：支持本地音频导入、全球公开电台、5 段实时均衡器、大字同步歌词、拖拽队列与睡眠定时。">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./player.css">
+</head>
+<body>
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="back-link" href="../" aria-label="返回 xiaolong 主页">← xiaolong</a>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <span class="brand-title">清音 Web</span>
+      </div>
+
+      <div class="source-segment" role="tablist" aria-label="音源模式">
+        <button type="button" class="segment-item is-active" role="tab" aria-selected="true" data-source-tab="curated">精选演示</button>
+        <button type="button" class="segment-item" role="tab" aria-selected="false" data-source-tab="local">本地导入</button>
+        <button type="button" class="segment-item" role="tab" aria-selected="false" data-source-tab="radio">全球电台</button>
+      </div>
+
+      <div class="topbar-right">
+        <a class="repo-shortcut" href="https://github.com/2631140624/qinmusic" target="_blank" rel="noopener noreferrer">Android 源码 ↗</a>
+        <label class="theme-switch" aria-label="切换深浅色主题">
+          <input type="checkbox" id="themeToggle" checked>
+          <span class="theme-switch-track">
+            <span class="theme-switch-thumb"></span>
+          </span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace" id="dropOverlayTarget">
+    <section class="stage-column" aria-label="当前播放">
+      <div class="artwork-frame" id="artworkFrame">
+        <canvas id="artworkCanvas" width="480" height="480" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="track-header">
+        <div class="track-titles">
+          <h1 class="track-name" id="trackTitle">雨后松烟</h1>
+          <p class="track-artist" id="trackArtist">清音实验室 · 氛围演示专辑</p>
+        </div>
+        <p class="status-note" id="statusNote" aria-live="polite"></p>
+      </div>
+
+      <canvas id="spectrumCanvas" class="spectrum-canvas" width="480" height="44" aria-hidden="true"></canvas>
+
+      <div class="progress-block">
+        <input type="range" id="seekBar" class="seek-bar" min="0" max="100" step="0.1" value="0" aria-label="播放进度">
+        <div class="time-row">
+          <span id="currentTime">00:00</span>
+          <span id="totalTime">00:00</span>
+        </div>
+      </div>
+
+      <div class="transport-row">
+        <button type="button" class="icon-btn" id="modeBtn" title="顺序循环" aria-label="切换循环模式">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="prevBtn" title="上一首" aria-label="上一首">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="play-btn" id="playBtn" title="播放或暂停（空格）" aria-label="播放或暂停">
+          <svg class="icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z"/>
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="nextBtn" title="下一首" aria-label="下一首">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+            <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="muteBtn" title="静音切换" aria-label="静音切换">
+          <svg class="icon-vol" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="volume-row">
+        <span class="volume-label">音量</span>
+        <input type="range" id="volumeBar" class="volume-bar" min="0" max="1" step="0.01" value="0.85" aria-label="音量大小">
+        <span class="volume-value" id="volumeValue">85%</span>
+      </div>
+    </section>
+
+    <section class="panel-column" aria-label="歌词、队列与音频控制">
+      <div class="panel-tabs" role="tablist" aria-label="功能面板">
+        <button type="button" class="panel-tab is-active" role="tab" aria-selected="true" data-panel="lyrics">歌词</button>
+        <button type="button" class="panel-tab" role="tab" aria-selected="false" data-panel="queue">队列</button>
+        <button type="button" class="panel-tab" role="tab" aria-selected="false" data-panel="eq">均衡器</button>
+        <button type="button" class="panel-tab" role="tab" aria-selected="false" data-panel="library">音源库</button>
+      </div>
+
+      <div class="panel-body">
+        <!-- Lyrics Pane -->
+        <div class="tab-pane is-active" id="pane-lyrics" role="tabpanel">
+          <div class="lyrics-scroll" id="lyricsContainer"></div>
+        </div>
+
+        <!-- Queue & Sleep Timer Pane -->
+        <div class="tab-pane" id="pane-queue" role="tabpanel">
+          <div class="pane-toolbar">
+            <div class="sleep-control">
+              <label for="sleepSelect">睡眠定时</label>
+              <select id="sleepSelect" class="clean-select">
+                <option value="off">关闭</option>
+                <option value="15">15 分钟后停止</option>
+                <option value="30">30 分钟后停止</option>
+                <option value="60">60 分钟后停止</option>
+                <option value="track">播完当前曲停止</option>
+              </select>
+              <span class="sleep-countdown" id="sleepCountdown"></span>
+            </div>
+            <span class="queue-hint">可拖动曲目排序</span>
+          </div>
+          <ul class="queue-list" id="queueList"></ul>
+        </div>
+
+        <!-- Equalizer Pane -->
+        <div class="tab-pane" id="pane-eq" role="tabpanel">
+          <div class="eq-header">
+            <label class="eq-toggle">
+              <input type="checkbox" id="eqEnabledToggle" checked>
+              <span class="eq-toggle-track"><span class="eq-toggle-thumb"></span></span>
+              <span>启用 5 段硬件同款均衡器</span>
+            </label>
+            <div class="eq-preset-wrap">
+              <label for="eqPresetSelect">预设</label>
+              <select id="eqPresetSelect" class="clean-select"></select>
+            </div>
+          </div>
+
+          <p class="eq-caption">对应 Android 原生 EqualizerController 的 5 个频段（60Hz 到 14kHz），调节后即时生效。</p>
+
+          <div class="eq-sliders" id="eqSliders"></div>
+        </div>
+
+        <!-- Library / Sources Pane -->
+        <div class="tab-pane" id="pane-library" role="tabpanel">
+          <!-- Curated View -->
+          <div class="source-view is-active" id="source-curated">
+            <div class="source-head">
+              <h2>内置氛围演示曲目</h2>
+              <p>使用 Web Audio 在浏览器端即时合成无损音频，开箱即响，方便直接测试滚动歌词与均衡器。</p>
+            </div>
+            <ul class="track-list" id="curatedList"></ul>
+          </div>
+
+          <!-- Local Import View -->
+          <div class="source-view" id="source-local">
+            <div class="source-head">
+              <h2>导入本地音频与 LRC 歌词</h2>
+              <p>所有文件仅在本地浏览器内存中读取播放，不上传任何服务器。同名 .lrc 文件会自动关联歌词。</p>
+            </div>
+            <label class="dropzone" id="localDropzone" for="localFileInput">
+              <input type="file" id="localFileInput" accept="audio/*,.lrc,.mp3,.flac,.wav,.m4a,.ogg" multiple>
+              <span class="dropzone-title">拖入本地音频或点击选择文件</span>
+              <span class="dropzone-sub">支持 MP3、FLAC、WAV、M4A、OGG 与 .lrc 歌词文件</span>
+            </label>
+            <ul class="track-list" id="localList"></ul>
+          </div>
+
+          <!-- Radio Browser View -->
+          <div class="source-view" id="source-radio">
+            <div class="source-head">
+              <h2>全球公开音乐电台</h2>
+              <p>直连开源 Radio Browser 目录，无需登录即可按流派搜索世界各地的在线电台。</p>
+            </div>
+            <form class="radio-search-form" id="radioSearchForm">
+              <input type="search" id="radioSearchInput" class="search-input" placeholder="搜索电台名称或流派，如 lofi、jazz、piano..." value="lofi">
+              <select id="radioGenreSelect" class="clean-select" aria-label="选择电台流派">
+                <option value="lofi">Lo-Fi 轻音乐</option>
+                <option value="jazz">爵士 Jazz</option>
+                <option value="classical">古典 Classical</option>
+                <option value="chillout">放松 Chill</option>
+                <option value="acoustic">原声 Acoustic</option>
+                <option value="pop">流行 Pop</option>
+              </select>
+              <button type="submit" class="btn-submit">搜索</button>
+            </form>
+            <p class="radio-status" id="radioStatus"></p>
+            <ul class="track-list" id="radioList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="global-drop-hint" id="globalDropHint" aria-hidden="true">
+    <p>松开即可导入本地音频与 LRC 歌词到清音</p>
+  </div>
+
+  <!-- Primary WebAudio-connected engine (curated + local + CORS radio) -->
+  <audio id="audioEngine" crossorigin="anonymous" preload="auto"></audio>
+  <!-- Fallback direct engine for non-CORS radio streams -->
+  <audio id="directAudioEngine" preload="none"></audio>
+
+  <script src="./player.js"></script>
+</body>
+</html>
